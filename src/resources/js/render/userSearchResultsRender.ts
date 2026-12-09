@@ -15,16 +15,18 @@ export default function userSearchResultsRender(
 
   const totalEl = document.createElement("p");
   totalEl.classList.add("text-muted", "small", "mb-2");
-  totalEl.textContent = `${total} resultado${total !== 1 ? "s" : ""} encontrado${total !== 1 ? "s" : ""}`;
-  container.append(totalEl);
+  const plural = total === 1 ? "" : "s";
+  totalEl.textContent = `${total} usuário${plural} encontrado${plural}`;
 
   if (users.length === 0) {
     const empty = document.createElement("p");
     empty.classList.add("text-warning", "small");
-    empty.textContent = "Nenhum usuário encontrado para os critérios informados.";
+    empty.textContent = "Nenhum usuário encontrado";
     container.append(empty);
     return;
   }
+
+  container.append(totalEl);
 
   const ul = document.createElement("ul");
   ul.classList.add("list-group");
@@ -54,9 +56,8 @@ export default function userSearchResultsRender(
 
     const parts: string[] = [];
     if (user.job_title) parts.push(user.job_title);
-    if (user.city && user.state) parts.push(`${user.city}/${user.state}`);
-    else if (user.city) parts.push(user.city);
-    else if (user.state) parts.push(user.state);
+    const location = [user.city, user.state].filter(Boolean).join("/");
+    if (location) parts.push(location);
 
     detailEl.textContent = parts.join(" · ");
 

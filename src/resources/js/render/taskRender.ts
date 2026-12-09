@@ -1,44 +1,45 @@
 import type { Task } from "../types/api";
 import type { TaskListItemElement } from "../types/dom";
-
-// TODO (TF): Importar taskToggleHandler e taskDeleteHandler
-// import taskToggleHandler from "../listeners/taskToggleHandler";
-// import taskDeleteHandler from "../listeners/taskDeleteHandler";
+import taskToggleHandler from "../listeners/taskToggleHandler";
+import taskDeleteHandler from "../listeners/taskDeleteHandler";
+import taskEditHandler from "../listeners/taskEditHandler";
 
 export default function taskRender(task: Task, idUser: number): TaskListItemElement {
   const liElement = document.createElement("li") as TaskListItemElement;
-  liElement.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center");
+  liElement.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center", "gap-2");
   liElement.taskId = task.id;
   liElement.userId = idUser;
 
+  const checkboxElement = document.createElement("input");
+  checkboxElement.type = "checkbox";
+  checkboxElement.classList.add("form-check-input", "mt-0", "flex-shrink-0");
+  checkboxElement.checked = task.is_done;
+  checkboxElement.setAttribute("aria-label", "Marcar como concluída");
+  checkboxElement.addEventListener("change", taskToggleHandler);
+
   const nameElement = document.createElement("span");
+  nameElement.classList.add("task-name", "flex-grow-1");
   nameElement.innerText = task.name;
-  nameElement.classList.add("flex-grow-1");
+  nameElement.title = "Clique duas vezes para editar";
+  nameElement.addEventListener("dblclick", taskEditHandler);
 
-  liElement.append(nameElement);
+  if (task.is_done) {
+    nameElement.classList.add("text-decoration-line-through", "text-muted");
+  }
 
-  // TODO (TF): Adicionar checkbox para marcar concluída
-  /*
-    const checkboxElement = document.createElement("input");
-    checkboxElement.type = "checkbox";
-    checkboxElement.classList.add("form-check-input");
-    checkboxElement.checked = task.is_done;
-    checkboxElement.addEventListener("change", taskToggleHandler);
-    liElement.prepend(checkboxElement);
+  const buttonEditElement = document.createElement("button");
+  buttonEditElement.type = "button";
+  buttonEditElement.classList.add("btn", "btn-outline-secondary", "btn-sm", "task-edit-btn");
+  buttonEditElement.innerText = "Editar";
+  buttonEditElement.addEventListener("click", taskEditHandler);
 
-    if (task.is_done) {
-        nameElement.classList.add("text-decoration-line-through", "text-muted");
-    }
-    */
+  const buttonDeleteElement = document.createElement("button");
+  buttonDeleteElement.type = "button";
+  buttonDeleteElement.classList.add("btn", "btn-danger", "btn-sm");
+  buttonDeleteElement.innerText = "Excluir";
+  buttonDeleteElement.addEventListener("click", taskDeleteHandler);
 
-  // TODO (TF): Adicionar botão Excluir
-  /*
-    const buttonDeleteElement = document.createElement("button");
-    buttonDeleteElement.classList.add("btn", "btn-danger", "btn-sm");
-    buttonDeleteElement.innerText = "Excluir";
-    buttonDeleteElement.addEventListener("click", taskDeleteHandler);
-    liElement.append(buttonDeleteElement);
-    */
+  liElement.append(checkboxElement, nameElement, buttonEditElement, buttonDeleteElement);
 
   return liElement;
 }

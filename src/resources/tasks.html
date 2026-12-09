@@ -18,14 +18,16 @@
     <button id="logout-btn" class="btn btn-light btn-sm">Sair</button>
   </header>
 
+  <!-- Mensagens de sucesso/erro das ações de tarefas -->
+  <div class="container pt-4">
+    <div id="tasks-feedback" class="alert d-none mb-0" role="status" aria-live="polite"></div>
+  </div>
+
   <main class="container flex-grow-1 py-5 d-flex flex-column flex-lg-row gap-4">
 
     <section id="tasks-container" class="card shadow-sm p-4 flex-grow-1"></section>
 
     <section class="d-flex flex-column gap-3">
-
-      <!-- Alerta de sucesso da atribuição -->
-      <div id="assign-task-success" class="alert alert-success d-none" role="alert"></div>
 
       <!-- Formulário: nova tarefa própria -->
       <div class="card shadow-sm p-4 d-flex flex-column gap-2 text-center">
@@ -128,7 +130,7 @@
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="assign-task-cancel" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
           <button type="button" id="assign-task-submit" class="btn btn-primary">Criar tarefa</button>
         </div>
 

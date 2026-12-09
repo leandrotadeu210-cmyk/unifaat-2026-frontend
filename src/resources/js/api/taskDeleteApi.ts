@@ -1,7 +1,6 @@
 import clientApi from "./_clientApi";
 
-export async function taskDeleteApi(idUser: number, taskId: number): Promise<void> {
-  const { data } = await clientApi.delete(`/users/${idUser}/tasks/${taskId}`);
-
-  return data;
+/** DELETE /me/tasks/{id}: o idUser vem do JWT (rota contextual). */
+export async function taskDeleteApi(taskId: number): Promise<void> {
+  await clientApi.delete(`/me/tasks/${taskId}`);
 }
